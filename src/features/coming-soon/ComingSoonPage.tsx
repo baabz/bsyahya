@@ -16,7 +16,6 @@ export function ComingSoonPage() {
             </p>
             <p className="text-xs text-slate-500">{profile.specialty}</p>
           </div>
-          <span className="text-xs font-medium tracking-wide text-slate-500">bsyahya.com</span>
         </div>
       </header>
 
@@ -67,7 +66,6 @@ export function ComingSoonPage() {
             © {new Date().getFullYear()} {profile.fullName}, {profile.credentials}. All rights
             reserved.
           </p>
-          <p>bsyahya.com</p>
         </div>
       </footer>
     </div>
