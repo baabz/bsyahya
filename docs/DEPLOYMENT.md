@@ -1,18 +1,32 @@
-# Deployment Guide (Truehost cPanel)
+# Deployment Guide (Truehost cPanel via Terminal)
 
-When you are ready to deploy `bsyahya.com` to Truehost cPanel:
+Truehost shared hosting (`pld108`) runs PHP + LiteSpeed without Node.js/npm. To keep `main` clean while enabling 1-second deployments from cPanel Terminal:
 
-## 1. Build the cPanel Bundle
+- **`main` branch**: Clean source code (`src/`, `api/`, docs).
+- **`deploy` branch**: Automatically built by GitHub Actions (`.github/workflows/publish-deploy-branch.yml`) on every push to `main`. Contains only the compiled `build-cpanel/` bundle (`index.html`, `assets/`, `.htaccess`, `api/`).
+
+## One-Time Setup on cPanel Terminal
+
 ```bash
-npm run build:cpanel
+mkdir -p ~/repos ~/backup-olitt
+git clone --branch deploy --single-branch https://github.com/baabz/bsyahya.git ~/repos/bsyahya-deploy
 ```
-This creates `./build-cpanel/` containing the compiled React SPA, `.htaccess`, and `api/` (without overwriting live server secrets or data).
 
-## 2. Configure Production Secrets on cPanel
-1. Upload the contents of `build-cpanel/` into `public_html/` (via GitHub Actions FTPS, cPanel File Manager, or FTP).
-2. In `public_html/api/config/`, copy `config.example.php` to `config.php`.
-3. Generate a strong bcrypt password hash for your Admin CMS password and set `admin_password_hash`, `clinic_email`, and `from_email` (e.g., `contact@bsyahya.com`).
-4. Ensure `public_html/api/storage/` is writable by PHP (`755`).
+## Ongoing Updates (1 Command on cPanel Terminal)
 
-## 3. Recommended Automation (Later)
-Add a `.github/workflows/deploy.yml` workflow using FTPS credentials stored in **GitHub Repository Secrets** (`FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`) so pushes to `main` build and deploy automatically—no cPanel Terminal needed.
+After pushing changes to `main` (and waiting ~30s for GitHub Actions to update `deploy`):
+
+```bash
+~/deploy-bsyahya.sh
+```
+
+The script pulls `origin/deploy` and syncs safely into `~/public_html/` while preserving `.well-known/`, `cgi-bin/`, `php.ini`, `.user.ini`, `api/config/config.php`, and live JSON data in `api/storage/`.
+
+## Production Admin CMS Secrets (On Server Only)
+
+1. In `~/public_html/api/config/`, copy `config.example.php` to `config.php`.
+2. Generate a strong password hash via cPanel Terminal:
+   ```bash
+   php -r "echo password_hash('YourStrongPassword', PASSWORD_DEFAULT) . PHP_EOL;"
+   ```
+3. Paste the hash into `~/public_html/api/config/config.php` along with `clinic_email` (`contact@bsyahya.com`).
