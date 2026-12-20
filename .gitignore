@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+build-cpanel/
+
+# Local environment & secrets
+.env
+.env.local
+.env.*.local
+
+# PHP production secrets & live runtime data (never commit!)
+api/config/config.php
+api/storage/content.json
+api/storage/appointments.json
+api/storage/*.log
+
+# IDE & OS files
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.log
