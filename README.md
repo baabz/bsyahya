@@ -43,7 +43,8 @@ npm install
 npm run dev
 ```
 
-- **Public site:** `http://localhost:5173/`
+- **Public site (`/`):** Shows the branded **Coming Soon / Under Construction** banner while `VITE_COMING_SOON_MODE` is not `"false"`.
+- **Full site staging preview:** `http://localhost:5173/preview`
 - **Admin CMS preview:** `http://localhost:5173/admin`  
   *(When running without a local PHP server, preview login is `admin` / `dev-preview` and changes persist in browser `localStorage`.)*
 
