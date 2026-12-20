@@ -1,67 +1,65 @@
 import { Link } from 'react-router-dom';
-import { Lock, Mail, MapPin, Phone } from 'lucide-react';
 import { useSiteContent } from '@/context/ContentContext';
 
 export function Footer() {
   const { content } = useSiteContent();
 
   return (
-    <footer className="border-t border-slate-200 bg-medical-950 text-slate-300">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 py-12 sm:px-6 md:grid-cols-3">
+    <footer className="border-t border-slate-200 bg-white text-slate-600">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 py-14 md:grid-cols-3">
         <div>
-          <h3 className="font-serif text-xl font-bold text-white">
+          <h3 className="font-serif text-lg font-semibold text-slate-950">
             {content.profile.fullName}, {content.profile.credentials}
           </h3>
-          <p className="mt-2 text-sm text-slate-400">{content.profile.specialty}</p>
-          <p className="mt-4 text-xs leading-relaxed text-slate-400">
+          <p className="mt-1.5 text-sm text-slate-500">{content.profile.specialty}</p>
+          <p className="mt-4 text-xs leading-relaxed text-slate-500">
             {content.profile.licenseNote}
           </p>
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-white">Clinic Contact</h4>
-          <ul className="mt-3 space-y-2.5 text-sm">
-            <li className="flex items-start gap-2.5">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-medical-600" />
-              <span>{content.contact.address}</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Phone className="h-4 w-4 shrink-0 text-medical-600" />
-              <span>{content.contact.phone}</span>
-            </li>
-            <li className="flex items-center gap-2.5">
-              <Mail className="h-4 w-4 shrink-0 text-medical-600" />
-              <span>{content.contact.email}</span>
+          <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
+            Practice Contact
+          </h4>
+          <ul className="mt-3.5 space-y-2 text-sm text-slate-700">
+            <li>{content.contact.address}</li>
+            <li>{content.contact.phone}</li>
+            <li>
+              <a
+                href={`mailto:${content.contact.email}`}
+                className="underline decoration-slate-300 underline-offset-4 hover:text-medical-900"
+              >
+                {content.contact.email}
+              </a>
             </li>
           </ul>
         </div>
 
         <div>
-          <h4 className="text-sm font-semibold uppercase tracking-wider text-white">
+          <h4 className="text-xs font-semibold uppercase tracking-[0.16em] text-slate-400">
             Consultation Hours
           </h4>
-          <ul className="mt-3 space-y-2 text-sm">
+          <ul className="mt-3.5 space-y-2 text-sm">
             {content.contact.hours.map((slot) => (
-              <li key={slot.days} className="flex justify-between gap-4 border-b border-white/10 pb-1.5">
-                <span className="text-slate-400">{slot.days}</span>
-                <span className="font-medium text-white">{slot.time}</span>
+              <li
+                key={slot.days}
+                className="flex justify-between gap-4 border-b border-slate-100 pb-1.5"
+              >
+                <span className="text-slate-500">{slot.days}</span>
+                <span className="font-medium text-slate-800">{slot.time}</span>
               </li>
             ))}
           </ul>
         </div>
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-5 text-xs text-slate-400 sm:flex-row sm:px-6">
+      <div className="border-t border-slate-200 bg-slate-50/70">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-slate-500 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {content.contact.clinicName} (bsyahya.com). All rights reserved.
+            © {new Date().getFullYear()} {content.contact.clinicName} · bsyahya.com
           </p>
-          <Link
-            to="/admin"
-            className="inline-flex items-center gap-1.5 text-slate-400 transition hover:text-white"
-          >
-            <Lock className="h-3.5 w-3.5" />
-            Admin Dashboard
+          <Link to="/admin" className="text-slate-400 transition hover:text-slate-700">
+            Admin CMS
           </Link>
         </div>
       </div>
