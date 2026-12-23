@@ -18,72 +18,80 @@ export function BrandLogo({ size = 'md', className = '' }: BrandLogoProps) {
       aria-hidden="true"
       className={`${sizeMap[size]} shrink-0 ${className}`}
     >
-      {/* Architectural outer frame */}
+      {/* Architectural outer seal */}
       <rect
-        x="3"
-        y="3"
-        width="58"
-        height="58"
+        x="2.5"
+        y="2.5"
+        width="59"
+        height="59"
         rx="14"
-        className="fill-medical-900 stroke-champagne-500/55 transition-colors duration-300 dark:fill-obsidian-800 dark:stroke-champagne-400/55"
+        className="fill-medical-900 stroke-champagne-500/60 transition-colors duration-300 dark:fill-obsidian-800 dark:stroke-champagne-400/60"
         strokeWidth="1.4"
       />
-      {/* Subtle inner hairline border */}
+      {/* Inner hairline frame */}
       <rect
-        x="7.5"
-        y="7.5"
-        width="49"
-        height="49"
+        x="7"
+        y="7"
+        width="50"
+        height="50"
         rx="10"
         className="stroke-white/15 dark:stroke-white/10"
-        strokeWidth="0.9"
+        strokeWidth="0.85"
       />
 
-      {/* Minimal vertical surgical / Asclepius precision axis in champagne gold */}
+      {/* Vertical Rod of Asclepius staff behind center S */}
       <line
         x1="32"
         y1="14"
         x2="32"
-        y2="50"
-        className="stroke-champagne-400"
-        strokeWidth="1.2"
+        y2="50.5"
+        className="stroke-champagne-400/55"
+        strokeWidth="1.25"
         strokeLinecap="round"
       />
-      {/* Top subtle medical cross / diamond finial */}
+      {/* Top finial diamond */}
       <path
-        d="M32 11.5L34.2 14L32 16.5L29.8 14L32 11.5Z"
+        d="M32 11L34.1 13.5L32 16L29.9 13.5L32 11Z"
         className="fill-champagne-400"
       />
-      {/* Subtle curved Asclepius whisper along the center axis */}
-      <path
-        d="M29.4 23.5C33.8 25.2 34.4 29.2 32 31.8C29.6 34.4 30.2 38.4 34.4 40.2"
-        className="stroke-champagne-400/75"
-        strokeWidth="1.1"
-        strokeLinecap="round"
-      />
 
-      {/* Refined serif monogram: B (left) & Y (right) */}
+      {/* Flanking B & Y in warm ivory */}
       <text
-        x="21.5"
-        y="39"
+        x="17"
+        y="38.5"
         textAnchor="middle"
         fontFamily="'Cormorant Garamond', Georgia, serif"
-        fontSize="24"
+        fontSize="19.5"
         fontWeight="600"
         className="fill-[#FAF9F6]"
       >
         B
       </text>
       <text
-        x="43"
-        y="39"
+        x="47"
+        y="38.5"
         textAnchor="middle"
         fontFamily="'Cormorant Garamond', Georgia, serif"
-        fontSize="24"
+        fontSize="19.5"
         fontWeight="600"
         className="fill-[#FAF9F6]"
       >
         Y
+      </text>
+
+      {/* Center S in champagne gold, evoking the serpent around the vertical staff */}
+      <text
+        x="32"
+        y="40.5"
+        textAnchor="middle"
+        fontFamily="'Cormorant Garamond', Georgia, serif"
+        fontSize="25"
+        fontWeight="700"
+        strokeWidth="2.4"
+        paintOrder="stroke"
+        className="fill-champagne-400 stroke-medical-900 transition-colors duration-300 dark:stroke-obsidian-800"
+      >
+        S
       </text>
     </svg>
   );
