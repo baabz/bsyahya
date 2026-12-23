@@ -6,9 +6,9 @@ export const defaultSiteContent: SiteContent = {
     credentials: 'MBBS, MWACS',
     specialty: 'Surgery & Urology · MAUTH, Yola',
     tagline:
-      'Committed to safe, evidence-based surgical and urological care paired with healthcare leadership.',
+      'Precision-driven surgical and urological care, grounded in clinical clarity and patient trust.',
     shortBio:
-      'Medical doctor and Member of the West African College of Surgeons (MWACS) specializing in surgical and urological care at Modibbo Adama University Teaching Hospital (MAUTH), Yola, Adamawa State.',
+      'Providing thorough surgical evaluations, urological consultations, and perioperative care—combining specialist clinical training with healthcare management and public health advocacy.',
     fullBio:
       'Dr. Bilal Shuaibu Yahya is a Nigerian physician and Member of the West African College of Surgeons (Faculty of Surgery) with clinical training spanning general surgery, urology, perioperative care, and hospital practice management. Alongside his clinical work in the Department of Surgery at Modibbo Adama University Teaching Hospital (MAUTH), Yola, he serves in medical leadership as Public Relations Officer of the Nigerian Medical Association (NMA), Adamawa State Chapter, and holds credentials in Project Management (CAPM) and Human Resource Management.',
     yearsExperience: 8,
