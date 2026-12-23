@@ -23,7 +23,7 @@ export function Footer() {
           </h4>
           <ul className="mt-3.5 space-y-2 text-sm text-slate-700">
             <li>{content.contact.address}</li>
-            <li>{content.contact.phone}</li>
+            {content.contact.phone && <li>{content.contact.phone}</li>}
             <li>
               <a
                 href={`mailto:${content.contact.email}`}
@@ -56,7 +56,8 @@ export function Footer() {
       <div className="border-t border-slate-200 bg-slate-50/70">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 py-5 text-xs text-slate-500 sm:flex-row">
           <p>
-            © {new Date().getFullYear()} {content.contact.clinicName} · bsyahya.com
+            © {new Date().getFullYear()} {content.profile.fullName}, {content.profile.credentials}.
+            All rights reserved.
           </p>
           <Link to="/admin" className="text-slate-400 transition hover:text-slate-700">
             Admin CMS

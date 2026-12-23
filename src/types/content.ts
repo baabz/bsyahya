@@ -14,6 +14,22 @@ export interface ExperienceItem {
   summary: string;
 }
 
+export interface LeadershipRole {
+  id: string;
+  role: string;
+  organization: string;
+  period: string;
+  summary: string;
+}
+
+export interface AcademicPresentation {
+  id: string;
+  title: string;
+  venue: string;
+  date: string;
+  topic: string;
+}
+
 export interface MedicalService {
   id: string;
   title: string;
@@ -27,7 +43,7 @@ export interface ClinicContact {
   clinicName: string;
   address: string;
   phone: string;
-  whatsappNumber: string; // Digits only with country code, e.g. 2348000000000
+  whatsappNumber: string; // Digits only with country code; leave empty until approved
   email: string;
   hours: {
     days: string;
@@ -45,8 +61,11 @@ export interface DoctorProfile {
   yearsExperience: number;
   licenseNote: string;
   portraitUrl: string;
+  languages: string[];
   qualifications: Qualification[];
   experience: ExperienceItem[];
+  leadership: LeadershipRole[];
+  presentations: AcademicPresentation[];
 }
 
 export interface SiteContent {

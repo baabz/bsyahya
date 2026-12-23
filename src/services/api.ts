@@ -29,13 +29,30 @@ async function fetchJson<T>(path: string, init?: RequestInit): Promise<T> {
   return response.json() as Promise<T>;
 }
 
+function mergeWithDefault(raw: Partial<SiteContent>): SiteContent {
+  return {
+    ...defaultSiteContent,
+    ...raw,
+    profile: {
+      ...defaultSiteContent.profile,
+      ...(raw.profile ?? {}),
+    },
+    contact: {
+      ...defaultSiteContent.contact,
+      ...(raw.contact ?? {}),
+    },
+    services: raw.services ?? defaultSiteContent.services,
+  };
+}
+
 export async function getSiteContent(): Promise<SiteContent> {
   try {
-    return await fetchJson<SiteContent>('/content/get.php');
+    const remote = await fetchJson<Partial<SiteContent>>('/content/get.php');
+    return mergeWithDefault(remote);
   } catch {
     const cached = localStorage.getItem(LOCAL_CONTENT_KEY);
     if (cached) {
-      return JSON.parse(cached) as SiteContent;
+      return mergeWithDefault(JSON.parse(cached) as Partial<SiteContent>);
     }
     return defaultSiteContent;
   }

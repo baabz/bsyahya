@@ -57,32 +57,35 @@ export function AppointmentSection() {
     }
   };
 
-  const whatsappQuickUrl = buildWhatsAppLink(
-    contact.whatsappNumber,
-    `Hello ${profile.fullName}, I would like to request a ${consultationType} appointment${
-      selectedService ? ` for ${selectedService.title}` : ''
-    }.`
-  );
+  const hasWhatsApp = Boolean(contact.whatsappNumber?.trim());
+  const whatsappQuickUrl = hasWhatsApp
+    ? buildWhatsAppLink(
+        contact.whatsappNumber,
+        `Hello ${profile.fullName}, I would like to request a ${consultationType} appointment${
+          selectedService ? ` for ${selectedService.title}` : ''
+        }.`
+      )
+    : '';
 
   return (
-    <section id="appointments" className="bg-slate-50/70 py-16 sm:py-24">
+    <section id="appointments" className="bg-white py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl gap-12 px-6 lg:grid-cols-12">
         <div className="lg:col-span-5">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-medical-800">
-            Appointments
+            Appointments &amp; Inquiries
           </p>
           <h2 className="mt-3 font-serif text-3xl font-semibold text-slate-950 sm:text-4xl">
             Schedule a Consultation
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-slate-600">
-            Complete the appointment request form or reach the practice directly via WhatsApp or
-            telephone during consultation hours.
+            Submit an appointment request or clinical inquiry below. Our practice will follow up via
+            email to confirm availability.
           </p>
 
           <div className="mt-8 space-y-6 border-t border-slate-200 pt-6 text-sm">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Clinic Location
+                Primary Institution
               </p>
               <p className="mt-1 font-medium text-slate-900">{contact.clinicName}</p>
               <p className="text-slate-600">{contact.address}</p>
@@ -92,13 +95,20 @@ export function AppointmentSection() {
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
                 Direct Contact
               </p>
-              <p className="mt-1 text-slate-800">{contact.phone}</p>
-              <p className="text-slate-600">{contact.email}</p>
+              {contact.phone && <p className="mt-1 text-slate-800">{contact.phone}</p>}
+              <p className="mt-1 text-slate-700">
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="underline decoration-slate-300 underline-offset-4 hover:text-medical-900"
+                >
+                  {contact.email}
+                </a>
+              </p>
             </div>
 
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Consultation Hours
+                Consultation Schedule
               </p>
               <div className="mt-2 space-y-1.5">
                 {contact.hours.map((slot) => (
@@ -110,14 +120,22 @@ export function AppointmentSection() {
               </div>
             </div>
 
-            <a
-              href={whatsappQuickUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
-            >
-              Inquire via WhatsApp
-            </a>
+            {hasWhatsApp && (
+              <a
+                href={whatsappQuickUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex w-full items-center justify-center rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
+              >
+                Inquire via WhatsApp
+              </a>
+            )}
+
+            <p className="border-t border-slate-200 pt-4 text-xs leading-relaxed text-slate-500">
+              <strong className="font-semibold text-slate-700">Medical Emergency Notice:</strong>{' '}
+              This website is for non-urgent inquiries only. In a medical or surgical emergency,
+              please go immediately to the nearest hospital emergency department.
+            </p>
           </div>
         </div>
 

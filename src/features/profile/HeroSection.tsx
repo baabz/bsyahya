@@ -6,10 +6,13 @@ export function HeroSection() {
   const { content } = useSiteContent();
   const { profile, contact } = content;
 
-  const whatsappUrl = buildWhatsAppLink(
-    contact.whatsappNumber,
-    `Hello ${profile.fullName}, I would like to book a consultation.`
-  );
+  const hasWhatsApp = Boolean(contact.whatsappNumber?.trim());
+  const whatsappUrl = hasWhatsApp
+    ? buildWhatsAppLink(
+        contact.whatsappNumber,
+        `Hello ${profile.fullName}, I would like to book a consultation.`
+      )
+    : '';
 
   return (
     <section className="border-b border-slate-200 bg-white">
@@ -35,14 +38,23 @@ export function HeroSection() {
               Request an Appointment
               <ArrowRight className="h-4 w-4" />
             </a>
-            <a
-              href={whatsappUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
-            >
-              Message on WhatsApp
-            </a>
+            {hasWhatsApp ? (
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
+              >
+                Message on WhatsApp
+              </a>
+            ) : (
+              <a
+                href={`mailto:${contact.email}`}
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-800 transition hover:border-slate-400 hover:bg-slate-50"
+              >
+                {contact.email}
+              </a>
+            )}
           </div>
 
           <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-slate-200 pt-6">

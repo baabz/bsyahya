@@ -16,6 +16,15 @@ export function ProfileSection() {
             Biography &amp; Clinical Background
           </h2>
           <p className="mt-4 text-base leading-relaxed text-slate-600">{profile.fullBio}</p>
+
+          {profile.languages && profile.languages.length > 0 && (
+            <div className="mt-6 flex flex-wrap items-center gap-2 text-xs text-slate-600">
+              <span className="font-semibold uppercase tracking-wider text-slate-400">
+                Languages:
+              </span>
+              <span>{profile.languages.join(' · ')}</span>
+            </div>
+          )}
         </div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-2">
