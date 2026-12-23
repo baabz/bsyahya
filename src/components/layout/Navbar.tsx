@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useSiteContent } from '@/context/ContentContext';
 import { buildWhatsAppLink } from '@/services/api';
@@ -42,13 +43,19 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-        <a href="#" className="group block">
-          <p className="font-serif text-xl font-semibold tracking-tight text-slate-950 transition-colors group-hover:text-medical-800 sm:text-2xl dark:text-[#F4F2EC] dark:group-hover:text-champagne-400">
-            {content.profile.fullName}
-          </p>
-          <p className="text-[11px] font-medium tracking-[0.12em] uppercase text-slate-500 dark:text-slate-400">
-            {content.profile.credentials} · Surgery &amp; Urology
-          </p>
+        <a href="#" className="group flex items-center gap-3.5">
+          <BrandLogo
+            size="md"
+            className="transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+          <div>
+            <p className="font-serif text-xl font-semibold tracking-tight text-slate-950 transition-colors group-hover:text-medical-800 sm:text-2xl dark:text-[#F4F2EC] dark:group-hover:text-champagne-400">
+              {content.profile.fullName}
+            </p>
+            <p className="text-[11px] font-medium uppercase tracking-[0.12em] text-slate-500 dark:text-slate-400">
+              {content.profile.credentials} · Surgery &amp; Urology
+            </p>
+          </div>
         </a>
 
         <nav className="hidden items-center gap-7 md:flex">

@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { LUXURY_EASE } from '@/components/ui/Motion';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { ThemeToggle } from '@/components/ui/ThemeToggle';
 import { useSiteContent } from '@/context/ContentContext';
 
@@ -12,14 +13,17 @@ export function ComingSoonPage() {
     <div className="flex min-h-screen flex-col bg-[#FAF9F6] text-slate-900 transition-colors duration-300 dark:bg-obsidian-950 dark:text-[#F4F2EC]">
       <header className="border-b border-slate-200/80 dark:border-white/10">
         <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-6">
-          <div>
-            <p className="font-serif text-xl font-semibold tracking-tight text-slate-950 dark:text-[#F4F2EC]">
-              {profile.fullName},{' '}
-              <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">
-                {profile.credentials}
-              </span>
-            </p>
-            <p className="text-xs text-slate-500 dark:text-slate-400">{profile.specialty}</p>
+          <div className="flex items-center gap-3.5">
+            <BrandLogo size="md" />
+            <div>
+              <p className="font-serif text-xl font-semibold tracking-tight text-slate-950 dark:text-[#F4F2EC]">
+                {profile.fullName},{' '}
+                <span className="whitespace-nowrap font-normal text-slate-500 dark:text-slate-400">
+                  {profile.credentials}
+                </span>
+              </p>
+              <p className="text-xs text-slate-500 dark:text-slate-400">{profile.specialty}</p>
+            </div>
           </div>
           <ThemeToggle />
         </div>

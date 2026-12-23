@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { BrandLogo } from '@/components/ui/BrandLogo';
 import { useSiteContent } from '@/context/ContentContext';
 
 export function Footer() {
@@ -8,13 +9,18 @@ export function Footer() {
     <footer className="border-t border-slate-200/80 bg-[#F4F1EA] text-slate-600 transition-colors duration-300 dark:border-white/10 dark:bg-[#070B0E] dark:text-slate-400">
       <div className="mx-auto grid max-w-6xl gap-10 px-6 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <h3 className="font-serif text-2xl font-semibold text-slate-950 dark:text-[#F4F2EC]">
-            {content.profile.fullName}
-          </h3>
-          <p className="mt-1 text-xs font-semibold uppercase tracking-[0.16em] text-champagne-600 dark:text-champagne-400">
-            {content.profile.credentials} · {content.profile.specialty}
-          </p>
-          <p className="mt-4 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
+          <div className="flex items-center gap-3.5">
+            <BrandLogo size="md" />
+            <div>
+              <h3 className="font-serif text-2xl font-semibold text-slate-950 dark:text-[#F4F2EC]">
+                {content.profile.fullName}
+              </h3>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-champagne-600 dark:text-champagne-400">
+                {content.profile.credentials} · {content.profile.specialty}
+              </p>
+            </div>
+          </div>
+          <p className="mt-5 max-w-sm text-xs leading-relaxed text-slate-500 dark:text-slate-400">
             {content.profile.licenseNote}
           </p>
         </div>
